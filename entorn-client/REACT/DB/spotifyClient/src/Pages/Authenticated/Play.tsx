@@ -47,18 +47,6 @@ const Play = () => {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/tracks`);
         const listTrack: GETTrack[] = await resposta.json() as GETTrack[];
         setTracks(listTrack);
-
-        /* if (listTrack.length > 0) {
-            const totalLikes = await GetLike(listTrack[0].id);
-            setTrack({
-                ...listTrack[0],
-                reproduccions: 0,
-                likes: {
-                    like: false,
-                    totalLikes: totalLikes
-                }
-            });
-        } */
     }
 
     async function carregarDadesPlaylist() {
@@ -114,15 +102,19 @@ const Play = () => {
             setTrack(trackRandom);
         } */
 
-    /* async function incrementarReproduccions() {
-        const tr = (prev: TrackView): TrackView => {
-            return {
-                ...prev,
-                "reproduccions": prev.reproduccions + 1
-            }
-        }
+     async function incrementarReproduccions() {
 
-        setTrack(tr);
+         if (tracks.length > 0) {
+             const totalLikes = await GetLike(tracks[0].id);
+             setTrack({
+                 ...tracks[0],
+                 reproduccions: 0,
+                 likes: {
+                     like: false,
+                     totalLikes: totalLikes
+                 }
+             });
+         }
 
         const newHistory: HistoryCreate = {
             user: GetIdUser(),
@@ -143,7 +135,7 @@ const Play = () => {
         }
         const result = await response.json();
         console.log(result)
-    } */
+    }
 
     /*     async function gestionarLikes() {
             const tr = (prev: TrackView): TrackView => {
