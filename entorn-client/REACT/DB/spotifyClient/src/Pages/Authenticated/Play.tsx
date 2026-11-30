@@ -86,21 +86,21 @@ const Play = () => {
         }, []
     )
 
-    /*     async function handleClickRandomSong() {
-            const randomIndex = Math.floor(Math.random() * tracks.length);
-            const randomReproduccions = Math.floor(Math.random() * 5000);
-            const totalLikes = await GetLike(tracks[randomIndex].id);
-            const trackRandom: TrackView = {
-                ...tracks[randomIndex],
-                "likes": {
-                    "like": false,
-                    "totalLikes": totalLikes
-                },
-                "reproduccions": randomReproduccions,
-            }
-    
-            setTrack(trackRandom);
-        } */
+    async function handleClickRandomSong() {
+        const randomIndex = Math.floor(Math.random() * tracks.length);
+        const randomReproduccions = Math.floor(Math.random() * 5000);
+        const totalLikes = await GetLike(tracks[randomIndex].id);
+        const trackRandom: TrackView = {
+            ...tracks[randomIndex],
+            "likes": {
+                "like": false,
+                "totalLikes": totalLikes
+            },
+            "reproduccions": randomReproduccions,
+        }
+
+        setTrack(trackRandom);
+    }
 
     async function incrementarReproduccions() {
         const totalLikes = await GetLike(tracks[0].id);
@@ -231,7 +231,11 @@ const Play = () => {
                 />
                 {
                     track === null ?
-                        <p>No s'esta reproduint cap Track</p> :
+                        <>
+                            <p>No s'esta reproduint cap Track</p>
+                            <button onClick={handleClickRandomSong}>Random track</button>
+                        </> :
+
                         <aside>
                             <h1>Spotify Song</h1>
                             <SongCard trackInfo={track}
@@ -244,19 +248,6 @@ const Play = () => {
                             <HistoryCard history={history} />
                         </aside>
                 }
-                {
-                    /*<aside>
-                       
-                        <button onClick={handleClickRandomSong}>Random track</button>
-                        <hr style={{ width: "50%", marginLeft: "0" }} />
-                        <PlayingCard
-                            isPlaying={isPlaying}
-                            trackInfo={track}
-                            onStop={() => setIsPlaying(false)} />
-                        <HistoryCard history={history} />
-                    </aside> */
-                }
-
             </main>
         </>
     )
