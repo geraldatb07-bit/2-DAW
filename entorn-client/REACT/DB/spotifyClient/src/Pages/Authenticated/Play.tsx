@@ -102,19 +102,19 @@ const Play = () => {
             setTrack(trackRandom);
         } */
 
-     async function incrementarReproduccions() {
+    async function incrementarReproduccions() {
 
-         if (tracks.length > 0) {
-             const totalLikes = await GetLike(tracks[0].id);
-             setTrack({
-                 ...tracks[0],
-                 reproduccions: 0,
-                 likes: {
-                     like: false,
-                     totalLikes: totalLikes
-                 }
-             });
-         }
+        if (tracks.length > 0) {
+            const totalLikes = await GetLike(tracks[0].id);
+            setTrack({
+                ...tracks[0],
+                reproduccions: 0,
+                likes: {
+                    like: false,
+                    totalLikes: totalLikes
+                }
+            });
+        }
 
         const newHistory: HistoryCreate = {
             user: GetIdUser(),
@@ -137,33 +137,34 @@ const Play = () => {
         console.log(result)
     }
 
-    /*     async function gestionarLikes() {
-            const tr = (prev: TrackView): TrackView => {
-    
-                let increment: number = 1;
-                if (prev.likes.like) {
-                    increment = -1;
-                }
-                const likeObj: Like = {
-                    like: !prev.likes.like,
-                    totalLikes: prev.likes.totalLikes + increment
-                }
-    
-                return {
-                    ...prev,
-                    "likes": likeObj
-                }
+    async function gestionarLikes() {
+        const tr = (prev: TrackView | null): TrackView | null => {
+            if (!prev) { return null; }
+            
+            let increment: number = 1;
+            if (prev.likes.like) {
+                increment = -1;
             }
-            setTrack(tr);
-    
-            const likeTrack: 1 | -1 = track.likes.like ? -1 : 1;
-            const newLike: LikeCreate = {
-                user_id: GetIdUser(),
-                track_id: track.id,
-                likeTrack: likeTrack
-            };
-            await PostLike(newLike);
-        } */
+            const likeObj: Like = {
+                like: !prev.likes.like,
+                totalLikes: prev.likes.totalLikes + increment
+            }
+
+            return {
+                ...prev,
+                "likes": likeObj
+            }
+        }
+        setTrack(tr);
+
+        const likeTrack: 1 | -1 = track?.likes.like ? -1 : 1;
+        const newLike: LikeCreate = {
+            user_id: GetIdUser(),
+            track_id: track?.id,
+            likeTrack: likeTrack
+        };
+        await PostLike(newLike);
+    }
 
     /*     function handleClickReset() {
             setTrack(prev => ({
@@ -178,11 +179,11 @@ const Play = () => {
      */
 
     function gestionarReproduccio() {
-            if (track) {
-                incrementarReproduccions();
-            }
-    
-            setTrack(track);
+        if (track) {
+            incrementarReproduccions();
+        }
+
+        setTrack(track);
     }
 
     function afegirAlHistorial(song: { title: string, artist: string, duration: number }) {
