@@ -4,10 +4,10 @@ import type { SongRowProps } from "./Types/SongRowProps";
 
 
 const SongRow = (props: SongRowProps) => {
-    function editar () {
-        const song:Track = {
+    function editar() {
+        const song: Track = {
             id: props.id,
-            title: props.title ,
+            title: props.title,
             artist_name: props.artist_name,
             artist_id: props.artist_id,
             duration: props.duration
@@ -21,7 +21,7 @@ const SongRow = (props: SongRowProps) => {
             <td>Artist: {props.artist_name}</td>
             <td>Duration: {formatDuration(props.duration)}</td>
             {props.onPlay && <td><button onClick={props.onPlay}>Play</button></td>}
-            <td><button onClick={editar} >Edit</button></td>
+            {props.edit && <td><button onClick={editar}>Edit</button></td>}
             {props.delete && <td><button onClick={() => props.delete?.(props.id)}>Eliminar</button></td>}
         </tr>
     )
