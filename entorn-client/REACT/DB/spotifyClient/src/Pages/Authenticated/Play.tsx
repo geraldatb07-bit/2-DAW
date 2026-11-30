@@ -103,18 +103,19 @@ const Play = () => {
         } */
 
     async function incrementarReproduccions() {
-
-        if (tracks.length > 0) {
-            const totalLikes = await GetLike(tracks[0].id);
-            setTrack({
-                ...tracks[0],
-                reproduccions: 0,
+        const totalLikes = await GetLike(tracks[0].id);
+        const tr = (prev: TrackView | null): TrackView | null => {
+            if (!prev) { return null }
+            return {
+                ...prev,
+                "reproduccions": prev.reproduccions + 1,
                 likes: {
                     like: false,
                     totalLikes: totalLikes
                 }
-            });
+            }
         }
+        setTrack(tr);
 
         const newHistory: HistoryCreate = {
             user: GetIdUser(),
@@ -199,7 +200,7 @@ const Play = () => {
         });
 
         afegirAlHistorial(selectedTrack);
-
+        incrementarReproduccions();
     }
 
     return (
@@ -236,7 +237,7 @@ const Play = () => {
                             <SongCard trackInfo={track}
                                 play={() => gestionarReproduccio()}
                                 like={() => gestionarLikes()}
-                             />
+                            />
                             <PlayingCard
                                 trackInfo={track}
                                 onStop={() => setTrack(null)} />
@@ -245,11 +246,7 @@ const Play = () => {
                 }
                 {
                     /*<aside>
-                        <h1>Spotify Song</h1>
-                        <SongCard trackInfo={track}
-                            play={() => gestionarReproduccio()}
-                            like={() => gestionarLikes()}
-                            reset={handleClickReset} />
+                       
                         <button onClick={handleClickRandomSong}>Random track</button>
                         <hr style={{ width: "50%", marginLeft: "0" }} />
                         <PlayingCard
