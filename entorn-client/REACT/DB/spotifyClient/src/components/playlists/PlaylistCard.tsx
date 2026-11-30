@@ -62,9 +62,10 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                                 </li>
                             ))}
                         </ul>
+
                     )
             }
-
+                <button>Delete</button>
             {
                 props.selectedPlaylistTitle !== '' ?
                     (
@@ -78,7 +79,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
             {
                 newPlaylist.mode === "new" ?
                     <AddPlaylistForm submit={(p) => save(p)} /> :
-                    <button onClick={addPlaylist}>Afegir</button>
+                    <button onClick={addPlaylist}>Crear</button>
 
             }
         </section>
