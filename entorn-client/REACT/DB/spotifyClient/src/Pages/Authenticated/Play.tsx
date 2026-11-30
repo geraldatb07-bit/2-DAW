@@ -33,7 +33,6 @@ const Play = () => {
 
     const [tracks, setTracks] = useState<GETTrack[]>([]);
 
-
     const [history, setHistory] = useState<HistoryView[]>([]);
 
     const [playlists, setPlaylists] = useState<GETPlaylist[]>([]);
@@ -49,7 +48,7 @@ const Play = () => {
         const listTrack: GETTrack[] = await resposta.json() as GETTrack[];
         setTracks(listTrack);
 
-        if (listTrack.length > 0) {
+        /* if (listTrack.length > 0) {
             const totalLikes = await GetLike(listTrack[0].id);
             setTrack({
                 ...listTrack[0],
@@ -59,7 +58,7 @@ const Play = () => {
                     totalLikes: totalLikes
                 }
             });
-        }
+        } */
     }
 
     async function carregarDadesPlaylist() {
@@ -99,21 +98,21 @@ const Play = () => {
         }, []
     )
 
-    async function handleClickRandomSong() {
-        const randomIndex = Math.floor(Math.random() * tracks.length);
-        const randomReproduccions = Math.floor(Math.random() * 5000);
-        const totalLikes = await GetLike(tracks[randomIndex].id);
-        const trackRandom: TrackView = {
-            ...tracks[randomIndex],
-            "likes": {
-                "like": false,
-                "totalLikes": totalLikes
-            },
-            "reproduccions": randomReproduccions,
-        }
-
-        setTrack(trackRandom);
-    }
+    /*     async function handleClickRandomSong() {
+            const randomIndex = Math.floor(Math.random() * tracks.length);
+            const randomReproduccions = Math.floor(Math.random() * 5000);
+            const totalLikes = await GetLike(tracks[randomIndex].id);
+            const trackRandom: TrackView = {
+                ...tracks[randomIndex],
+                "likes": {
+                    "like": false,
+                    "totalLikes": totalLikes
+                },
+                "reproduccions": randomReproduccions,
+            }
+    
+            setTrack(trackRandom);
+        } */
 
     /* async function incrementarReproduccions() {
         const tr = (prev: TrackView): TrackView => {
@@ -146,53 +145,53 @@ const Play = () => {
         console.log(result)
     } */
 
-/*     async function gestionarLikes() {
-        const tr = (prev: TrackView): TrackView => {
-
-            let increment: number = 1;
-            if (prev.likes.like) {
-                increment = -1;
+    /*     async function gestionarLikes() {
+            const tr = (prev: TrackView): TrackView => {
+    
+                let increment: number = 1;
+                if (prev.likes.like) {
+                    increment = -1;
+                }
+                const likeObj: Like = {
+                    like: !prev.likes.like,
+                    totalLikes: prev.likes.totalLikes + increment
+                }
+    
+                return {
+                    ...prev,
+                    "likes": likeObj
+                }
             }
-            const likeObj: Like = {
-                like: !prev.likes.like,
-                totalLikes: prev.likes.totalLikes + increment
-            }
+            setTrack(tr);
+    
+            const likeTrack: 1 | -1 = track.likes.like ? -1 : 1;
+            const newLike: LikeCreate = {
+                user_id: GetIdUser(),
+                track_id: track.id,
+                likeTrack: likeTrack
+            };
+            await PostLike(newLike);
+        } */
 
-            return {
+    /*     function handleClickReset() {
+            setTrack(prev => ({
                 ...prev,
-                "likes": likeObj
-            }
+                reproduccions: 0,
+                likes: {
+                    like: false,
+                    totalLikes: 0
+                }
+            }));
         }
-        setTrack(tr);
+     */
 
-        const likeTrack: 1 | -1 = track.likes.like ? -1 : 1;
-        const newLike: LikeCreate = {
-            user_id: GetIdUser(),
-            track_id: track.id,
-            likeTrack: likeTrack
-        };
-        await PostLike(newLike);
-    } */
-
-/*     function handleClickReset() {
-        setTrack(prev => ({
-            ...prev,
-            reproduccions: 0,
-            likes: {
-                like: false,
-                totalLikes: 0
+    /*     function gestionarReproduccio() {
+            if (!isPlaying) {
+                incrementarReproduccions();
             }
-        }));
-    }
- */
-
-/*     function gestionarReproduccio() {
-        if (!isPlaying) {
-            incrementarReproduccions();
-        }
-
-        setIsPlaying(!isPlaying);
-    } */
+    
+            setIsPlaying(!isPlaying);
+        } */
 
     function afegirAlHistorial(song: { title: string, artist: string, duration: number }) {
         setHistory(prev => [
@@ -248,30 +247,30 @@ const Play = () => {
                     onPlayTrack={handlePlayTrack}
                 />
                 {
-                    track === null ? 
-                    <></> :
-                    <aside>
-                        <PlayingCard
-                            trackInfo={track}
-                            onStop={() => setTrack(null)} />
-                        <HistoryCard history={history} />
-                    </aside>
+                    track === null ?
+                        <p>No s'esta reproduint cap Track</p> :
+                        <aside>
+                            <PlayingCard
+                                trackInfo={track}
+                                onStop={() => setTrack(null)} />
+                            <HistoryCard history={history} />
+                        </aside>
                 }
                 {
-                /*<aside>
-                    <h1>Spotify Songs</h1>
-                    <SongCard trackInfo={track}
-                        play={() => gestionarReproduccio()}
-                        like={() => gestionarLikes()}
-                        reset={handleClickReset} />
-                    <button onClick={handleClickRandomSong}>Random track</button>
-                    <hr style={{ width: "50%", marginLeft: "0" }} />
-                    <PlayingCard
-                        isPlaying={isPlaying}
-                        trackInfo={track}
-                        onStop={() => setIsPlaying(false)} />
-                    <HistoryCard history={history} />
-                </aside> */
+                    /*<aside>
+                        <h1>Spotify Songs</h1>
+                        <SongCard trackInfo={track}
+                            play={() => gestionarReproduccio()}
+                            like={() => gestionarLikes()}
+                            reset={handleClickReset} />
+                        <button onClick={handleClickRandomSong}>Random track</button>
+                        <hr style={{ width: "50%", marginLeft: "0" }} />
+                        <PlayingCard
+                            isPlaying={isPlaying}
+                            trackInfo={track}
+                            onStop={() => setIsPlaying(false)} />
+                        <HistoryCard history={history} />
+                    </aside> */
                 }
 
             </main>
