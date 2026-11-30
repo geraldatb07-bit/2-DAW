@@ -4,9 +4,7 @@ import type { TrackView } from "../songs/Types/TrackView";
 
 const PlayingCard = (props: { trackInfo: TrackView, onStop: () => void }) => {
 
-    const [playing, setPlaying] = useState<PlayingView>({
-        "volum": 0
-    })
+    const [playing, setPlaying] = useState<PlayingView>({"volum": 0})
 
     function upSpeaker() {
         setPlaying(prev => {

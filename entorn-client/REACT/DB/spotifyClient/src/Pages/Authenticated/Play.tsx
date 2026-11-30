@@ -185,13 +185,13 @@ const Play = () => {
         }
      */
 
-    /*     function gestionarReproduccio() {
-            if (!isPlaying) {
+    function gestionarReproduccio() {
+            if (track) {
                 incrementarReproduccions();
             }
     
-            setIsPlaying(!isPlaying);
-        } */
+            setTrack(track);
+    }
 
     function afegirAlHistorial(song: { title: string, artist: string, duration: number }) {
         setHistory(prev => [
@@ -250,6 +250,11 @@ const Play = () => {
                     track === null ?
                         <p>No s'esta reproduint cap Track</p> :
                         <aside>
+                            <h1>Spotify Song</h1>
+                            <SongCard trackInfo={track}
+                                play={() => gestionarReproduccio()}
+                                like={() => gestionarLikes()}
+                                reset={handleClickReset} />
                             <PlayingCard
                                 trackInfo={track}
                                 onStop={() => setTrack(null)} />
@@ -258,7 +263,7 @@ const Play = () => {
                 }
                 {
                     /*<aside>
-                        <h1>Spotify Songs</h1>
+                        <h1>Spotify Song</h1>
                         <SongCard trackInfo={track}
                             play={() => gestionarReproduccio()}
                             like={() => gestionarLikes()}
