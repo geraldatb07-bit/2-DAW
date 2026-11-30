@@ -140,7 +140,7 @@ const Play = () => {
     async function gestionarLikes() {
         const tr = (prev: TrackView | null): TrackView | null => {
             if (!prev) { return null; }
-            
+
             let increment: number = 1;
             if (prev.likes.like) {
                 increment = -1;
@@ -166,17 +166,6 @@ const Play = () => {
         await PostLike(newLike);
     }
 
-    /*     function handleClickReset() {
-            setTrack(prev => ({
-                ...prev,
-                reproduccions: 0,
-                likes: {
-                    like: false,
-                    totalLikes: 0
-                }
-            }));
-        }
-     */
 
     function gestionarReproduccio() {
         if (track) {
@@ -247,7 +236,7 @@ const Play = () => {
                             <SongCard trackInfo={track}
                                 play={() => gestionarReproduccio()}
                                 like={() => gestionarLikes()}
-                                reset={handleClickReset} />
+                             />
                             <PlayingCard
                                 trackInfo={track}
                                 onStop={() => setTrack(null)} />
