@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import type { HistoryCreate } from "../../APIManagement/History/Interfaces/HistoryCreate";
 import type { GETPlaylist } from "../../APIManagement/Playlists/Interfaces/GETPlaylist";
-import type { GETPlaylistTrack } from "../../APIManagement/PlaylistTracks/Interfaces/PlaylistTrack";
 import type { GETTrack } from "../../APIManagement/Tracks/Interfaces/Track";
 import PlayingCard from "../../components/playing/PlayingCard";
 import PlaylistCard from "../../components/playlists/PlaylistCard";
@@ -16,7 +15,7 @@ import { PostLike } from "../../APIManagement/Likes/PostLike";
 import { GetLike } from "../../APIManagement/Likes/GetLike";
 import type { LikeCreate } from "../../APIManagement/Likes/Interfaces/LikeCreate";
 import { GetIdUser } from "../../APIManagement/Users/userFunctions";
-
+import type { GETPlaylistTracks } from "../../APIManagement/PlaylistTracks/PlaylistTracks";
 
 
 
@@ -37,7 +36,7 @@ const Play = () => {
 
     const [playlists, setPlaylists] = useState<GETPlaylist[]>([]);
 
-    const [playlistTracks, setPlaylistTracks] = useState<GETTrack[]>([]);
+    const [playlistTracks, setPlaylistTracks] = useState<GETPlaylistTracks[]>([]);
 
     const [selectedPlaylistTitle, setSelectedPlaylistTitle] = useState('');
 
@@ -61,6 +60,7 @@ const Play = () => {
     }
 
     async function handleSelectPlaylist() {
+        await Get(newLike);
     }
 
     useEffect(
