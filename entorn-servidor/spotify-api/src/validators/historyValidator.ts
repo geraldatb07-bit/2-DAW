@@ -6,7 +6,7 @@ export function isValidHistory(history: History): boolean {
         return false;
     }
 
-    if (!history.user || !history.track) {
+    if (!history.user_id || !history.track_id) {
         return false
     }
 

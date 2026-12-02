@@ -1,4 +1,4 @@
 export interface History {
-    user: string, //FK
-    track: string, // FK
+    user_id: string, //FK
+    track_id: string, // FK
 }

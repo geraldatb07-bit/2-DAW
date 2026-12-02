@@ -46,8 +46,8 @@ export async function createHistory(history: HistoryBD): Promise<createSuccessSe
     const request: sql.Request = pool.request();
     const queryText = `INSERT INTO History(user_id, track_id, [date]) VALUES (@user_id, @track_id, @date)`;
 
-    request.input("user_id", UniqueIdentifier, history.user);
-    request.input("track_id", UniqueIdentifier, history.track);
+    request.input("user_id", UniqueIdentifier, history.user_id);
+    request.input("track_id", UniqueIdentifier, history.track_id);
     request.input("date", sql.DateTime2, history.data);
 
     const result: IResult<number> = await request.query(queryText);
@@ -90,8 +90,8 @@ export async function addTrackUserHistory(historyTrack: History): Promise<create
     const request: sql.Request = pool.request();
     const queryText: string = `INSERT INTO History(user_id, track_id) VALUES(@user_id,@track_id)`;
 
-    request.input("user_id", sql.UniqueIdentifier, historyTrack.user);
-    request.input("track_id", sql.UniqueIdentifier, historyTrack.track);                                                                                     
+    request.input("user_id", sql.UniqueIdentifier, historyTrack.user_id);
+    request.input("track_id", sql.UniqueIdentifier, historyTrack.track_id);
 
     const result: IResult<number> = await request.query(queryText);
     return {

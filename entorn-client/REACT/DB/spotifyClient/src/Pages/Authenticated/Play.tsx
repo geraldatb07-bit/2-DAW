@@ -118,8 +118,8 @@ const Play = () => {
         setTrack(tr);
 
         const newHistory: HistoryCreate = {
-            user: GetIdUser(),
-            track: tracks[0].id
+            user_id: GetIdUser(),
+            track_id: tracks[0].id
         }
 
         const response: Response = await fetch(
