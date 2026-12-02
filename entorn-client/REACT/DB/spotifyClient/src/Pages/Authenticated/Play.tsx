@@ -60,18 +60,7 @@ const Play = () => {
         setPlaylists(llista);
     }
 
-    async function handleSelectPlaylist(playlistId: string) {
-        const playlistSeleccionada = playlists.find(playlist => playlist.id === playlistId);
-        setSelectedPlaylistTitle(playlistSeleccionada ? playlistSeleccionada.title : '');
-
-        const resposta = await fetch(`${ENV.API_BASE_URL}/playlisttracks`); // ens retorna totes les relacions entre playlists i tracks: id, playlis_id, track_id
-        const relacions: GETPlaylistTrack[] = await resposta.json();
-
-        const relacionsDeLaPlaylist: GETPlaylistTrack[] = relacions.filter(relacio => playlistId === relacio.playlist_id);
-
-        const trackIds = relacionsDeLaPlaylist.map(relacio => relacio.track_id);
-
-        setPlaylistTracks(tracks.filter(track => trackIds.includes(track.id)));
+    async function handleSelectPlaylist() {
     }
 
     useEffect(
