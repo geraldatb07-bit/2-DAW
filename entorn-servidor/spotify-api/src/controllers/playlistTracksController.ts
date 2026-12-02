@@ -1,15 +1,10 @@
 import { Request, Response } from "express";
-import { createPlaylistTrack, deletePlaylistTrack, getAllPlaylistTracks, getTracksByPlaylistId } from "../Services/playlistTrackService";
+import { createPlaylistTrack, deletePlaylistTrack, getTracksByPlaylistId } from "../Services/playlistTrackService";
 import { PlaylistTrackBD } from "../interfaces/playlistTrack/playlistTracksBD";
 import { createSuccessService } from "../interfaces/error/createSuccessService";
 import { deleteSuccessService } from "../interfaces/error/deleteSuccessService";
 import { errorService } from "../interfaces/error/errorService";
 import { selectSuccessService } from "../interfaces/error/selectSuccesService";
-
-export async function getAllPlaylistTracksController(_req: Request, res: Response): Promise<Response> {
-    const playlistTracksBD: PlaylistTrackBD[] = await getAllPlaylistTracks();
-    return res.status(200).json(playlistTracksBD);
-}
 
 export async function getTracksByPlaylistIdController(req: Request, res: Response): Promise<Response> {
     const result: selectSuccessService<PlaylistTrackBD[]> | errorService = await getTracksByPlaylistId(req.params.id as string);

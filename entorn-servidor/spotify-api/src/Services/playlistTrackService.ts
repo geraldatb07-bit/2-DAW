@@ -5,12 +5,6 @@ import { errorService } from "../interfaces/error/errorService";
 import { selectSuccessService } from "../interfaces/error/selectSuccesService";
 import type { PlaylistTrackBD } from "../interfaces/playlistTrack/playlistTracksBD";
 
-export async function getAllPlaylistTracks(): Promise<PlaylistTrackBD[]> {
-    const pool: ConnectionPool = await getConnection();
-    const request: sql.Request = pool.request();
-    const result: IResult<PlaylistTrackBD> = await request.query(`SELECT * FROM PlaylistTracks`);
-    return result.recordset;
-}
 
 export async function getTracksByPlaylistId(PlaylistId: string): Promise<selectSuccessService<PlaylistTrackBD[]> | errorService> {
     const pool: ConnectionPool = await getConnection();

@@ -15,7 +15,8 @@ import { PostLike } from "../../APIManagement/Likes/PostLike";
 import { GetLike } from "../../APIManagement/Likes/GetLike";
 import type { LikeCreate } from "../../APIManagement/Likes/Interfaces/LikeCreate";
 import { GetIdUser } from "../../APIManagement/Users/userFunctions";
-import type { GETPlaylistTracks } from "../../APIManagement/PlaylistTracks/PlaylistTracks";
+import type { GETPlaylistTracks } from "../../APIManagement/PlaylistTracks/Interfaces/PlaylistTracks";
+import { getTracksByPlaylistId } from "../../APIManagement/PlaylistTracks/GetTrackByPlaylistId";
 
 
 
@@ -60,7 +61,7 @@ const Play = () => {
     }
 
     async function handleSelectPlaylist(playlistId: string) {
-        await getTracksByPlaylistIdController(playlistId);
+        await getTracksByPlaylistId(playlistId);
     }
 
     useEffect(
