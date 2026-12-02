@@ -12,7 +12,7 @@ export async function getAllPlaylistTracksController(_req: Request, res: Respons
 }
 
 export async function getTracksByPlaylistIdController(req: Request, res: Response): Promise<Response> {
-    const result: selectSuccessService<PlaylistTrackBD> | errorService = await getTracksByPlaylistId(req.params.id as string);
+    const result: selectSuccessService<PlaylistTrackBD[]> | errorService = await getTracksByPlaylistId(req.params.id as string);
 
     if (!result.success) {
         return res.status(result.code).json({ message: (result as errorService).message });

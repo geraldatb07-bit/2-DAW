@@ -12,7 +12,7 @@ export async function getAllPlaylistTracks(): Promise<PlaylistTrackBD[]> {
     return result.recordset;
 }
 
-export async function getTracksByPlaylistId(PlaylistId: string): Promise<selectSuccessService<PlaylistTrackBD> | errorService> {
+export async function getTracksByPlaylistId(PlaylistId: string): Promise<selectSuccessService<PlaylistTrackBD[]> | errorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
     request.input("playlistId", UniqueIdentifier, PlaylistId);
@@ -30,7 +30,7 @@ export async function getTracksByPlaylistId(PlaylistId: string): Promise<selectS
     return {
         success: true,
         code: 200,
-        data: result.recordset[0]
+        data: result.recordset
     };
 }
 
