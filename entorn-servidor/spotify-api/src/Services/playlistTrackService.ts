@@ -12,18 +12,18 @@ export async function getAllPlaylistTracks(): Promise<PlaylistTrackBD[]> {
     return result.recordset;
 }
 
-export async function getPlaylistTrackById(idPlaylistTrack: string): Promise<selectSuccessService<PlaylistTrackBD> | errorService> {
+export async function getTracksByPlaylistId(PlaylistId: string): Promise<selectSuccessService<PlaylistTrackBD> | errorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    request.input("id", UniqueIdentifier, idPlaylistTrack);
+    request.input("playlistId", UniqueIdentifier, PlaylistId);
 
-    const result: IResult<PlaylistTrackBD> = await request.query(`SELECT * FROM PlaylistTracks WHERE PlaylistTracks.id = @id`);
+    const result: IResult<PlaylistTrackBD> = await request.query(`SELECT * FROM PlaylistTracks WHERE PlaylistTracks.playlist_id = @playlistId`);
 
     if (result.recordset.length === 0) {
         return {
             success: false,
             code: 404,
-            message: "PlaylistTrack not found"
+            message: "PlaylistId not found"
         };
     }
 

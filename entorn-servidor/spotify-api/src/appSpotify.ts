@@ -33,7 +33,7 @@ app.use("/history", historyRouter);
 
 app.use("/playlists", playlistsRouter);
 
-app.use("/playlisttracks", playlistTrackRouter);
+app.use("/playliststracks", playlistTrackRouter);
 
 app.use("/albumstracks", albumTrackRouter);
 
