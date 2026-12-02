@@ -59,8 +59,8 @@ const Play = () => {
         setPlaylists(llista);
     }
 
-    async function handleSelectPlaylist() {
-        await Get(newLike);
+    async function handleSelectPlaylist(playlistId: string) {
+        await getTracksByPlaylistIdController(playlistId);
     }
 
     useEffect(
