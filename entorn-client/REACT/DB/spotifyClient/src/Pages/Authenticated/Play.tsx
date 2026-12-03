@@ -16,7 +16,7 @@ import { GetLike } from "../../APIManagement/Likes/GetLike";
 import type { LikeCreate } from "../../APIManagement/Likes/Interfaces/LikeCreate";
 import { GetIdUser } from "../../APIManagement/Users/userFunctions";
 import type { GETPlaylistTracks } from "../../APIManagement/PlaylistTracks/Interfaces/PlaylistTracks";
-import { getTracksByPlaylistId } from "../../APIManagement/PlaylistTracks/GetTrackByPlaylistId";
+import { carregarDadesPlaylist } from "../../APIManagement/PlaylistTracks/CarregarDadesPlaylist";
 
 
 
@@ -49,7 +49,7 @@ const Play = () => {
         setTracks(listTrack);
     }
 
-    async function carregarDadesPlaylist() {
+    async function carregarPlaylists() {
         const resposta = await fetch(`${ENV.API_BASE_URL}/playlists`);
 
         if (!resposta.ok) {
@@ -61,7 +61,9 @@ const Play = () => {
     }
 
     async function handleSelectPlaylist(playlistId: string) {
-        await getTracksByPlaylistId(playlistId);
+        const resposta = await carregarDadesPlaylist(playlistId);
+        const llista: GETPlaylistTracks[] = await resposta.json();
+        setPlaylistTracks(llista);
     }
 
     useEffect(
@@ -72,7 +74,7 @@ const Play = () => {
 
     useEffect(
         () => {
-            carregarDadesPlaylist();
+            carregarPlaylists();
         }, []
     )
 
@@ -216,7 +218,7 @@ const Play = () => {
                 <PlaylistCard
                     onSelectPlaylist={handleSelectPlaylist}
                     selectedPlaylistTitle={selectedPlaylistTitle}
-                    tracks={playlistTracks}
+                    playlists={playlistTracks}
                     onPlayTrack={handlePlayTrack}
                 />
                 {
