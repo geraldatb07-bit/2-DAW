@@ -6,46 +6,68 @@ curl --location 'http://localhost:3000/playliststracks/D7BB3102-6FD2-4E99-84A0-B
     "code": 200,
     "data": [
         {
-            "id": "4B8153AF-2C76-4F3A-9891-4FE72EDC812D",
-            "playlist_id": "D7BB3102-6FD2-4E99-84A0-BF05102C2D8A",
-            "track_id": "D01F36E9-3232-45F4-A497-0BE121CEEE7F"
+            "id": "D01F36E9-3232-45F4-A497-0BE121CEEE7F",
+            "title": "Rattle and hum",
+            "artist": "Dire Straits",
+            "duration": 200
         },
         {
-            "id": "56265351-BE02-4A7D-AC24-B5B43BBA3762",
-            "playlist_id": "D7BB3102-6FD2-4E99-84A0-BF05102C2D8A",
-            "track_id": "9162CEAB-F4E8-4BEF-A132-18F60F632BA5"
+            "id": "9162CEAB-F4E8-4BEF-A132-18F60F632BA5",
+            "title": "Sunday bloody sunday",
+            "artist": "U2",
+            "duration": 212
         },
         {
-            "id": "60AC2030-A887-4024-A67D-253D3B78EFAD",
-            "playlist_id": "D7BB3102-6FD2-4E99-84A0-BF05102C2D8A",
-            "track_id": "ACD04F00-5CF5-4BFB-BC2E-2124D59DB71C"
+            "id": "ACD04F00-5CF5-4BFB-BC2E-2124D59DB71C",
+            "title": "Cone",
+            "artist": "Gerald",
+            "duration": 230
         },
         {
-            "id": "FFD00AF9-74E4-4B60-8C4B-4234DBB75861",
-            "playlist_id": "D7BB3102-6FD2-4E99-84A0-BF05102C2D8A",
-            "track_id": "C58255B5-5FDE-4583-8CB1-80D5EC364AFB"
+            "id": "C58255B5-5FDE-4583-8CB1-80D5EC364AFB",
+            "title": "holaadeu",
+            "artist": "U2",
+            "duration": 190
         },
         {
-            "id": "9FC91E9C-A0EA-48D2-AE52-3DF1C90AAD85",
-            "playlist_id": "D7BB3102-6FD2-4E99-84A0-BF05102C2D8A",
-            "track_id": "5799A23C-58CB-413F-BECA-85BCF53E084D"
+            "id": "5799A23C-58CB-413F-BECA-85BCF53E084D",
+            "title": "Rattle and hum",
+            "artist": "U2",
+            "duration": 320
         },
         {
-            "id": "58CE4925-3D95-407D-8A01-7FB9B23D068D",
-            "playlist_id": "D7BB3102-6FD2-4E99-84A0-BF05102C2D8A",
-            "track_id": "BF9E5FD4-3B2B-4994-A4E8-BAD231A9B617"
+            "id": "BF9E5FD4-3B2B-4994-A4E8-BAD231A9B617",
+            "title": "holaadeu",
+            "artist": "U2",
+            "duration": 190
         },
         {
-            "id": "426AACB9-EE28-4A71-A5F3-B863A86E066A",
-            "playlist_id": "D7BB3102-6FD2-4E99-84A0-BF05102C2D8A",
-            "track_id": "F09A7DBC-00C0-48FE-AE2D-C09E06FF9DEC"
+            "id": "F09A7DBC-00C0-48FE-AE2D-C09E06FF9DEC",
+            "title": "yooooo",
+            "artist": "U2",
+            "duration": 199
         }
     ]
 }
+```
+**Sentencia SQL**
+```
+    CREATE VIEW dbo.VW_TracksPlaylist AS
+    SELECT
+        pt.playlist_id,
+        t.id AS id,
+        t.title,
+        a.name AS artist,
+        t.artist_id,
+        t.duration
+    FROM Track AS t
+    INNER JOIN PlaylistTracks AS pt ON pt.track_id = t.id
+    INNER JOIN Playlist AS p ON p.id = pt.playlist_id
+    INNER JOIN Artist AS a ON a.id = t.artist_id;
 ```
 
 **Resultat esperat:**
 
 Codi HTTP: 200 OK.
 
-Ens retorna correctament els tracks de la playlist que li demanem.
+Ens retorna correctament les propietats dels tracks de la playlist que li solicitem.
