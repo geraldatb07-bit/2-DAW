@@ -11,7 +11,10 @@ export async function getTracksByPlaylistId(PlaylistId: string): Promise<selectS
     const request: sql.Request = pool.request();
     request.input("playlistId", UniqueIdentifier, PlaylistId);
 
-    const result: IResult<PlaylistTrackBD> = await request.query(`SELECT * FROM PlaylistTracks WHERE PlaylistTracks.playlist_id = @playlistId`);
+    const result: IResult<PlaylistTrackBD> = await request.query(
+            `SELECT id, title, artist, duration
+            FROM dbo.VW_TracksPlaylist
+            WHERE playlist_id = @playlistId`);
 
     if (result.recordset.length === 0) {
         return {
