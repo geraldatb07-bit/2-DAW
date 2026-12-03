@@ -71,7 +71,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                     (
                         <PlaylistTracksCard
                             title={props.selectedPlaylistTitle}
-                            tracks={props.tracks}
+                            playlistTracks={props.playlistTracks}
                             onPlayTrack={props.onPlayTrack}
                         />
                     ) : null

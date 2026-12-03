@@ -1,7 +1,9 @@
+import type { GETPlaylistTracks } from "../../../APIManagement/PlaylistTracks/Interfaces/PlaylistTracks";
 import type { GETTrack } from "../../../APIManagement/Tracks/Interfaces/Track";
 
 export interface PlaylistTracksCardProps {
     title: string;
-    tracks: GETTrack[];
+    tracks?: GETTrack[];
+    playlistTracks: GETPlaylistTracks[];
     onPlayTrack: (track: GETTrack) => void;
 }

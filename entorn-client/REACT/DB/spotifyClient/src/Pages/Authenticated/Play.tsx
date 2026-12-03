@@ -218,7 +218,7 @@ const Play = () => {
                 <PlaylistCard
                     onSelectPlaylist={handleSelectPlaylist}
                     selectedPlaylistTitle={selectedPlaylistTitle}
-                    playlists={playlistTracks}
+                    playlistTracks={playlistTracks}
                     onPlayTrack={handlePlayTrack}
                 />
                 {

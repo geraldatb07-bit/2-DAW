@@ -4,7 +4,7 @@ import type { GETTrack } from "../../../APIManagement/Tracks/Interfaces/Track";
 export interface PlaylistCardProps {
     onSelectPlaylist: (playlistId: string) => void;
     selectedPlaylistTitle: string;
-    playlists: GETPlaylistTracks[];
+    playlistTracks: GETPlaylistTracks[];
     onPlayTrack: (track: GETTrack) => void;
     onCreatePlaylist?: () => void;
 }
