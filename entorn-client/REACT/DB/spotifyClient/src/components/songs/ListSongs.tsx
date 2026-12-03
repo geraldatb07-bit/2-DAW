@@ -4,6 +4,7 @@ import type { SongListProps } from "./Types/SongListProps";
 
 
 const ListSongs = (props: SongListProps) => {
+    if (!props.tracks) { return false }
     return (
     <>
         {

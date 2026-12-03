@@ -5,6 +5,8 @@ import type { SongRowProps } from "./Types/SongRowProps";
 
 const SongRow = (props: SongRowProps) => {
     function editar() {
+        if (!props.artist_id) return false;
+
         const song: Track = {
             id: props.id,
             title: props.title,
