@@ -7,12 +7,8 @@ import { errorService } from "../interfaces/error/errorService";
 import { selectSuccessService } from "../interfaces/error/selectSuccesService";
 
 export async function getTracksByPlaylistIdController(req: Request, res: Response): Promise<Response> {
-    const result: selectSuccessService<PlaylistTrackBD[]> | errorService = await getTracksByPlaylistId(req.params.id as string);
-
-    if (!result.success) {
-        return res.status(result.code).json({ message: (result as errorService).message });
-    }
-    return res.status(200).json(result);
+    const tracks = await getTracksByPlaylistId(req.params.id as string);
+    return res.status(200).json(tracks);
 }
 
 export async function postPlaylistTrackController(req: Request, res: Response): Promise<Response> {
