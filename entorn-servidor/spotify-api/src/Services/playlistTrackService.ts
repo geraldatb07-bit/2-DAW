@@ -6,29 +6,17 @@ import { selectSuccessService } from "../interfaces/error/selectSuccesService";
 import type { PlaylistTrackBD } from "../interfaces/playlistTrack/playlistTracksBD";
 
 
-export async function getTracksByPlaylistId(PlaylistId: string): Promise<selectSuccessService<PlaylistTrackBD[]> | errorService> {
+export async function getTracksByPlaylistId(PlaylistId: string): Promise<PlaylistTrackBD[]> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
     request.input("playlistId", UniqueIdentifier, PlaylistId);
 
     const result: IResult<PlaylistTrackBD> = await request.query(
-            `SELECT id, title, artist, duration
+        `SELECT id, title, artist, duration
             FROM dbo.VW_TracksPlaylist
             WHERE playlist_id = @playlistId`);
 
-    if (result.recordset.length === 0) {
-        return {
-            success: false,
-            code: 404,
-            message: "PlaylistId not found"
-        };
-    }
-
-    return {
-        success: true,
-        code: 200,
-        data: result.recordset
-    };
+    return result.recordset
 }
 
 export async function createPlaylistTrack(playlistTrack: { playlistId: string; trackId: string }): Promise<{ success: boolean; code: number; data: number } | errorService> {
