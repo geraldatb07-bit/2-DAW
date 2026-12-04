@@ -32,7 +32,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
         setNewPlaylist({ mode: "new" })
     }
 
-    function edit(p: Playlist){
+    function editar(p: Playlist) {
         setNewPlaylist(
             {
                 mode: "edit",
@@ -51,7 +51,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
         const id = newPlaylist.mode === "edit" ? newPlaylist.playlist.id : "";
         await PutPlaylist(id, p);
         await carregarDadesPlaylist();
-        setNewPlaylist({mode: "none"})
+        setNewPlaylist({ mode: "none" })
     }
 
     useEffect(
@@ -77,6 +77,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                                 <li key={playlist.id}>
                                     {playlist.title}
                                     <button onClick={() => props.onSelectPlaylist(playlist.id, playlist.title)}>Select</button>
+                                    {<button onClick={() => editar(playlist)}>Edit</button>}
                                 </li>
                             ))}
                         </ul>
@@ -96,8 +97,8 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                 newPlaylist.mode === "new" ?
                     <AddPlaylistForm submit={(p) => save(p)} /> :
                     newPlaylist.mode === "edit" ?
-                        <AddPlaylistForm submit={(p) => update(p)}/>:
-                    <button onClick={addPlaylist}>Crear</button>
+                        <AddPlaylistForm submit={(p) => update(p)} /> :
+                        <button onClick={addPlaylist}>Crear</button>
 
             }
         </section>
