@@ -65,18 +65,13 @@ const PlaylistCard = (props: PlaylistCardProps) => {
 
                     )
             }
-                <button>Delete</button>
+            <button>Delete</button>
             {
-                props.playlistTracks.length === 0 ?
-                    <>
-                        <p>No hi han tracks disponibles en aquesta playlist</p>
-                    </>
-                :
-                        <PlaylistTracksCard
-                            title={props.selectedPlaylistTitle}
-                            playlistTracks={props.playlistTracks}
-                            onPlayTrack={props.onPlayTrack}
-                        />
+                <PlaylistTracksCard
+                    title={props.selectedPlaylistTitle}
+                    playlistTracks={props.playlistTracks}
+                    onPlayTrack={props.onPlayTrack}
+                />
             }
             {
                 newPlaylist.mode === "new" ?
