@@ -60,7 +60,8 @@ const Play = () => {
         setPlaylists(llista);
     }
 
-    async function handleSelectPlaylist(playlistId: string) {
+    async function handleSelectPlaylist(playlistId: string, playlistTitle: string) {
+        setSelectedPlaylistTitle(playlistTitle);
         const resposta = await carregarDadesPlaylist(playlistId);
         const llista: GETPlaylistTracks[] = await resposta.json();
         setPlaylistTracks(llista);
