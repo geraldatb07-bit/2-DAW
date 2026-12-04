@@ -5,5 +5,5 @@ export type PlaylistFormState =
     {mode: "new"} |
     {
         mode: "edit";
-        song: Playlist;
+        playlist: Playlist;
     }
