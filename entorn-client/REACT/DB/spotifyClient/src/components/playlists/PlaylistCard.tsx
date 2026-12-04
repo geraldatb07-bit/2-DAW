@@ -7,6 +7,7 @@ import type { PlaylistCreate } from "../../APIManagement/Playlists/Interfaces/Pl
 import { PostPlaylist } from "../../APIManagement/Playlists/PostPlaylist";
 import type { GETPlaylist } from "../../APIManagement/Playlists/Interfaces/GETPlaylist";
 import { ENV } from "../../Config/env";
+import type { Playlist } from "../../Model/Playlist";
 
 const PlaylistCard = (props: PlaylistCardProps) => {
 
@@ -30,10 +31,25 @@ const PlaylistCard = (props: PlaylistCardProps) => {
         setNewPlaylist({ mode: "new" })
     }
 
+    function edit(p: Playlist){
+        setNewPlaylist(
+            {
+                mode: "edit",
+                playlist: p
+            }
+        );
+    }
+
     async function save(p: PlaylistCreate) {
         await PostPlaylist(p);
         await carregarDadesPlaylist();
         setNewPlaylist({ mode: "none" });
+    }
+
+    async function update(p: PlaylistCreate) {
+        await PutPlaylist(p);
+        await carregarDadesPlaylist();
+        setNewPlaylist({mode: "none"})
     }
 
     useEffect(
@@ -62,20 +78,23 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                                 </li>
                             ))}
                         </ul>
-
                     )
             }
-            <button>Delete</button>
             {
-                <PlaylistTracksCard
-                    title={props.selectedPlaylistTitle}
-                    playlistTracks={props.playlistTracks}
-                    onPlayTrack={props.onPlayTrack}
-                />
+                <>
+                    <PlaylistTracksCard
+                        title={props.selectedPlaylistTitle}
+                        playlistTracks={props.playlistTracks}
+                        onPlayTrack={props.onPlayTrack}
+                    />
+                    <button>Delete</button>
+                </>
             }
             {
                 newPlaylist.mode === "new" ?
                     <AddPlaylistForm submit={(p) => save(p)} /> :
+                    newPlaylist.mode === "edit" ?
+                        <AddPlaylistForm submit={(p) => update(p)}/>:
                     <button onClick={addPlaylist}>Crear</button>
 
             }
