@@ -58,7 +58,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                             {playlists.map(playlist => (
                                 <li key={playlist.id}>
                                     {playlist.title}
-                                    <button onClick={() => props.onSelectPlaylist(playlist.id)}>Select</button>
+                                    <button onClick={() => props.onSelectPlaylist(playlist.id, playlist.title)}>Select</button>
                                 </li>
                             ))}
                         </ul>
@@ -67,14 +67,11 @@ const PlaylistCard = (props: PlaylistCardProps) => {
             }
                 <button>Delete</button>
             {
-                props.selectedPlaylistTitle !== '' ?
-                    (
                         <PlaylistTracksCard
                             title={props.selectedPlaylistTitle}
                             playlistTracks={props.playlistTracks}
                             onPlayTrack={props.onPlayTrack}
                         />
-                    ) : null
             }
             {
                 newPlaylist.mode === "new" ?
