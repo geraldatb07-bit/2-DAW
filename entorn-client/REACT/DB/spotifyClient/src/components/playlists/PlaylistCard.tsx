@@ -8,6 +8,7 @@ import { PostPlaylist } from "../../APIManagement/Playlists/PostPlaylist";
 import type { GETPlaylist } from "../../APIManagement/Playlists/Interfaces/GETPlaylist";
 import { ENV } from "../../Config/env";
 import type { Playlist } from "../../Model/Playlist";
+import { PutPlaylist } from "../../APIManagement/Playlists/PutPlaylist";
 
 const PlaylistCard = (props: PlaylistCardProps) => {
 
@@ -47,7 +48,8 @@ const PlaylistCard = (props: PlaylistCardProps) => {
     }
 
     async function update(p: PlaylistCreate) {
-        await PutPlaylist(p);
+        const id = newPlaylist.mode === "edit" ? newPlaylist.playlist.id : "";
+        await PutPlaylist(id, p);
         await carregarDadesPlaylist();
         setNewPlaylist({mode: "none"})
     }
