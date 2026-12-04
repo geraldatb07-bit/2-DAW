@@ -17,7 +17,7 @@ const addPlaylistForm = (props: addPlaylistFormProps) => {
     }
     return (
         <>
-            <h2>Afegir Playlist</h2>
+            <h2>{props.playlist ? "Editar playlist" : "Afegir playlist"}</h2>
             <form onSubmit={handleSubmit}>
                 <p>
                     <label>Títol:
