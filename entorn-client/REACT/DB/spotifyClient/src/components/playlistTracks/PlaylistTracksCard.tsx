@@ -8,7 +8,7 @@ const PlaylistTracksCard = (props: PlaylistTracksCardProps) => {
             <table>
                 <tbody>
                     <ListSongs
-                        tracks={props.tracks}
+                        tracks={props.playlistTracks}
                         onPlayTrack={props.onPlayTrack}
                     />
                 </tbody>
