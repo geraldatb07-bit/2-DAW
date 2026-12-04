@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import type { HistoryCreate } from "../../APIManagement/History/Interfaces/HistoryCreate";
-import type { GETPlaylist } from "../../APIManagement/Playlists/Interfaces/GETPlaylist";
 import type { GETTrack } from "../../APIManagement/Tracks/Interfaces/Track";
 import PlayingCard from "../../components/playing/PlayingCard";
 import PlaylistCard from "../../components/playlists/PlaylistCard";
@@ -35,8 +34,6 @@ const Play = () => {
 
     const [history, setHistory] = useState<HistoryView[]>([]);
 
-    const [playlists, setPlaylists] = useState<GETPlaylist[]>([]);
-
     const [playlistTracks, setPlaylistTracks] = useState<GETPlaylistTracks[]>([]);
 
     const [selectedPlaylistTitle, setSelectedPlaylistTitle] = useState('');
@@ -47,17 +44,6 @@ const Play = () => {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/tracks`);
         const listTrack: GETTrack[] = await resposta.json() as GETTrack[];
         setTracks(listTrack);
-    }
-
-    async function carregarPlaylists() {
-        const resposta = await fetch(`${ENV.API_BASE_URL}/playlists`);
-
-        if (!resposta.ok) {
-            return false;
-        }
-
-        const llista: GETPlaylist[] = await resposta.json();
-        setPlaylists(llista);
     }
 
     async function handleSelectPlaylist(playlistId: string, playlistTitle: string) {
@@ -73,11 +59,6 @@ const Play = () => {
         }, []
     )
 
-    useEffect(
-        () => {
-            carregarPlaylists();
-        }, []
-    )
 
     async function handleClickRandomSong() {
         const randomIndex = Math.floor(Math.random() * tracks.length);
