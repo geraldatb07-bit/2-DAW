@@ -97,7 +97,10 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                 newPlaylist.mode === "new" ?
                     <AddPlaylistForm submit={(p) => save(p)} /> :
                     newPlaylist.mode === "edit" ?
-                        <AddPlaylistForm submit={(p) => update(p)} /> :
+                        <AddPlaylistForm 
+                        submit={(p) => update(p)}
+                        playlist={newPlaylist.playlist}
+                            /> :
                         <button onClick={addPlaylist}>Crear</button>
 
             }
