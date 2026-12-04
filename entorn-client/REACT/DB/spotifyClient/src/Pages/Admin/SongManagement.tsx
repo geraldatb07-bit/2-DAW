@@ -48,7 +48,7 @@ const SongManagement = () => {
     async function update(t: TrackCreate) {
         const id = newSong.mode === "edit" ? newSong.song.id: "";
         await PutTrack(id, t);
-        await carregarDadesTrack()
+        await carregarDadesTrack();
         setNewSong({ mode: "none" });
     }
 
