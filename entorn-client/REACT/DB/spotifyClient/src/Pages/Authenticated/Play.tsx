@@ -16,6 +16,8 @@ import type { LikeCreate } from "../../APIManagement/Likes/Interfaces/LikeCreate
 import { GetIdUser } from "../../APIManagement/Users/userFunctions";
 import type { GETPlaylistTracks } from "../../APIManagement/PlaylistTracks/Interfaces/PlaylistTracks";
 import { carregarDadesPlaylist } from "../../APIManagement/PlaylistTracks/CarregarDadesPlaylist";
+import type { GETPlaylistTrack } from "../../APIManagement/PlaylistTracks/Interfaces/PlaylistTrack";
+import { deletePlaylistTrack } from "../../APIManagement/PlaylistTracks/DeletePlaylistTracks";
 
 
 
@@ -177,7 +179,11 @@ const Play = () => {
         incrementarReproduccions();
     }
 
-    async function handleDeletePlaylistTrack(): Promise<void> {
+    async function handleDeletePlaylistTrack(playlistTrack: GETPlaylistTrack): Promise<void> {
+        await deletePlaylistTrack(playlistTrack);
+        const resposta = await carregarDadesPlaylist(playlistTrack.playlist_id);
+        const llista: GETPlaylistTracks[] = await resposta.json();
+        setPlaylistTracks(llista);
     }
 
     return (

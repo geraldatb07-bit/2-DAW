@@ -1,3 +1,4 @@
+import type { GETPlaylistTrack } from "../../../APIManagement/PlaylistTracks/Interfaces/PlaylistTrack";
 import type { GETPlaylistTracks } from "../../../APIManagement/PlaylistTracks/Interfaces/PlaylistTracks";
 import type { GETTrack } from "../../../APIManagement/Tracks/Interfaces/Track";
 import type { Playlist } from "../../../Model/Playlist";
@@ -7,7 +8,7 @@ export interface PlaylistCardProps {
     selectedPlaylistTitle: string;
     playlistTracks: GETPlaylistTracks[];
     onPlayTrack: (track: GETTrack) => void;
-    delete: (id: string) => void;
+    delete: (playlistTrack: GETPlaylistTrack) => void;
     onCreatePlaylist?: () => void;
     edit?: (p:Playlist) => void;
 }
