@@ -12,7 +12,7 @@ export async function getTracksByPlaylistId(PlaylistId: string): Promise<Playlis
     request.input("playlistId", UniqueIdentifier, PlaylistId);
 
     const result: IResult<PlaylistTrackBD> = await request.query(
-        `SELECT id, title, artist, duration
+        `SELECT playlist_id, id, title, artist, duration
             FROM dbo.VW_TracksPlaylist
             WHERE playlist_id = @playlistId`);
 
