@@ -6,4 +6,5 @@ export interface PlaylistTracksCardProps {
     tracks?: GETTrack[];
     playlistTracks: GETPlaylistTracks[];
     onPlayTrack: (track: GETTrack) => void;
+    delete: (id: string) => void;
 }

@@ -177,6 +177,9 @@ const Play = () => {
         incrementarReproduccions();
     }
 
+    async function handleDeletePlaylistTrack(): Promise<void> {
+    }
+
     return (
         <>
             <main>
@@ -202,6 +205,7 @@ const Play = () => {
                     selectedPlaylistTitle={selectedPlaylistTitle}
                     playlistTracks={playlistTracks}
                     onPlayTrack={handlePlayTrack}
+                    delete={handleDeletePlaylistTrack}
                 />
                 {
                     track === null ?

@@ -7,6 +7,7 @@ export interface PlaylistCardProps {
     selectedPlaylistTitle: string;
     playlistTracks: GETPlaylistTracks[];
     onPlayTrack: (track: GETTrack) => void;
+    delete: (id: string) => void;
     onCreatePlaylist?: () => void;
     edit?: (p:Playlist) => void;
 }
