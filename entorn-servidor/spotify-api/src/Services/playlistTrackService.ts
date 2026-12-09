@@ -35,12 +35,17 @@ export async function createPlaylistTrack(playlistTrack: { playlistId: string; t
     };
 }
 
-export async function deletePlaylistTrack(idPlaylistTrack: string): Promise<deleteSuccessService | errorService> {
+export async function deletePlaylistTrack(playlistTrack: { playlistId: string; trackId: string }): Promise<deleteSuccessService | errorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    request.input("id", UniqueIdentifier, idPlaylistTrack);
+    request.input("PlaylistId", UniqueIdentifier, playlistTrack.playlistId);
+    request.input("PlaylistTrackId", UniqueIdentifier, playlistTrack.trackId);
 
-    const result: IResult<PlaylistTrackBD> = await request.query(`DELETE FROM PlaylistTracks WHERE id = @id`);
+
+    const result: IResult<PlaylistTrackBD> = await request.query(`
+        DELETE FROM SpotifyDB.dbo.PlaylistTracks
+        WHERE playlist_id='@PlaylistId' AND track_id='@PlaylistTrackId';
+    `);
 
     if (result.rowsAffected[0] === 0) {
         return {
