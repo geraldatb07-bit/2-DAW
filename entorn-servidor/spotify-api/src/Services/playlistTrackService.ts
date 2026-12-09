@@ -44,7 +44,7 @@ export async function deletePlaylistTrack(playlistTrack: { playlistId: string; t
 
     const result: IResult<PlaylistTrackBD> = await request.query(`
         DELETE FROM SpotifyDB.dbo.PlaylistTracks
-        WHERE playlist_id='@PlaylistId' AND track_id='@PlaylistTrackId';
+        WHERE playlist_id=@PlaylistId AND track_id=@PlaylistTrackId;
     `);
 
     if (result.rowsAffected[0] === 0) {
