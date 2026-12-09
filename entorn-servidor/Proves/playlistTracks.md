@@ -71,3 +71,16 @@ curl --location 'http://localhost:3000/playliststracks/D7BB3102-6FD2-4E99-84A0-B
 Codi HTTP: 200 OK.
 
 Ens retorna correctament les propietats dels tracks de la playlist que li solicitem.
+
+-----------------------------------------------------------------------------------
+
+```bash
+curl --location 'http://localhost:3000/playliststracks/D7BB3102-6FD2-4E99-84A0-BF05102C2D8A/F09A7DBC-00C0-48FE-AE2D-C09E06FF9DEC'
+--request DELETE
+
+```
+**Resultat esperat:**
+
+Codi HTTP: 200 OK.
+
+Elimina correctament els tracks de la playlist que li solicitem sense eliminar-la del catàleg general de cançons.
