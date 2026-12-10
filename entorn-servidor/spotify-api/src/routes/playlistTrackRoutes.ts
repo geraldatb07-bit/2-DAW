@@ -4,5 +4,5 @@ import { postPlaylistTrackController, deletePlaylistTrackController, getTracksBy
 export const playlistTrackRouter: Router = Router();
 
 playlistTrackRouter.get("/:id", getTracksByPlaylistIdController);
-playlistTrackRouter.post("/", postPlaylistTrackController);
+playlistTrackRouter.post("/:playlistId/:trackId", postPlaylistTrackController);
 playlistTrackRouter.delete("/:playlistId/:trackId", deletePlaylistTrackController);

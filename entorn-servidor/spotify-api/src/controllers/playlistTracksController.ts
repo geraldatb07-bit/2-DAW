@@ -12,7 +12,12 @@ export async function getTracksByPlaylistIdController(req: Request, res: Respons
 }
 
 export async function postPlaylistTrackController(req: Request, res: Response): Promise<Response> {
-    const result: createSuccessService | errorService = await createPlaylistTrack(req.body as { playlistId: string; trackId: string });
+    const result: createSuccessService | errorService = await createPlaylistTrack(
+        {
+            playlistId: req.params.playlistId as string,
+            trackId: req.params.trackId as string
+        }
+    );
 
     if (!result.success) {
         const errorResult = result as errorService;
