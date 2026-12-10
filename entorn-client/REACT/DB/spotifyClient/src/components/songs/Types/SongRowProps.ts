@@ -9,4 +9,5 @@ export interface SongRowProps {
     onPlay?: () => void;
     edit?: (t:Track) => void;
     delete?: (id:string) => void;
+    add: () => void;
 }
