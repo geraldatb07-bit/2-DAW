@@ -8,4 +8,5 @@ export interface PlaylistTracksCardProps {
     playlistTracks: GETPlaylistTracks[];
     onPlayTrack: (track: GETTrack) => void;
     delete: (playlistTrack: GETPlaylistTrack) => void;
+    add: (playlistTrack: GETPlaylistTrack) => void;
 }

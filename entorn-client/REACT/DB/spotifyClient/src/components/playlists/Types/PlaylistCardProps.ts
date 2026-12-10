@@ -11,4 +11,5 @@ export interface PlaylistCardProps {
     delete: (playlistTrack: GETPlaylistTrack) => void;
     onCreatePlaylist?: () => void;
     edit?: (p:Playlist) => void;
+    add: (playlistTrack: GETPlaylistTrack) => void;
 }

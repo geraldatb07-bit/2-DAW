@@ -21,6 +21,7 @@ const PlaylistTracksCard = (props: PlaylistTracksCardProps) => {
                                 tracks={props.playlistTracks}
                                 onPlayTrack={props.onPlayTrack}
                                 delete={handleRemoveTrackFromPlaylist}
+                                add={props.add}
                             />
                         </tbody>
                     </table>
