@@ -19,6 +19,7 @@ const ListSongs = (props: SongListProps) => {
                         duration={t.duration}
                         edit = {props.edit}
                         delete = {props.delete}
+                        add = {props.add}
                     />
                 }
             ) 
