@@ -18,6 +18,7 @@ import type { GETPlaylistTracks } from "../../APIManagement/PlaylistTracks/Inter
 import { carregarDadesPlaylist } from "../../APIManagement/PlaylistTracks/CarregarDadesPlaylist";
 import type { GETPlaylistTrack } from "../../APIManagement/PlaylistTracks/Interfaces/PlaylistTrack";
 import { deletePlaylistTrack } from "../../APIManagement/PlaylistTracks/DeletePlaylistTracks";
+import { PostPlaylistTrack } from "../../APIManagement/PlaylistTracks/CreatePlaylistTrack";
 
 
 
@@ -186,6 +187,13 @@ const Play = () => {
         setPlaylistTracks(llista);
     }
 
+    async function addSongToPlaylist(playlistTrack: GETPlaylistTrack): Promise<void> {
+        await PostPlaylistTrack(playlistTrack);
+        const resposta = await carregarDadesPlaylist(playlistTrack.playlist_id);
+        const llista: GETPlaylistTracks[] = await resposta.json();
+        setPlaylistTracks(llista);
+    }
+
     return (
         <>
             <main>
@@ -212,6 +220,7 @@ const Play = () => {
                     playlistTracks={playlistTracks}
                     onPlayTrack={handlePlayTrack}
                     delete={handleDeletePlaylistTrack}
+                    add={addSongToPlaylist}
                 />
                 {
                     track === null ?
