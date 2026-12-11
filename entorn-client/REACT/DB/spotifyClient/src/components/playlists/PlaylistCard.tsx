@@ -97,7 +97,6 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                         playlistTracks={props.playlistTracks}
                         onPlayTrack={props.onPlayTrack}
                         delete = {props.delete}
-                        add={props.add}
                     />
                 </>
             }
