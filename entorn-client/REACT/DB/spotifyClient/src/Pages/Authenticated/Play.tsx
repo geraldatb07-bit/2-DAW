@@ -43,6 +43,8 @@ const Play = () => {
 
     const [track, setTrack] = useState<TrackView | null>(null);
 
+    const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null);
+
     async function carregarDadesTrack() {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/tracks`);
         const listTrack: GETTrack[] = await resposta.json() as GETTrack[];
@@ -50,6 +52,7 @@ const Play = () => {
     }
 
     async function handleSelectPlaylist(playlistId: string, playlistTitle: string) {
+        setSelectedPlaylistId(playlistId);
         setSelectedPlaylistTitle(playlistTitle);
         const resposta = await carregarDadesPlaylist(playlistId);
         const llista: GETPlaylistTracks[] = await resposta.json();
@@ -207,6 +210,14 @@ const Play = () => {
                                 <ListSongs
                                     tracks={tracks}
                                     onPlayTrack={handlePlayTrack}
+                                    add={selectedPlaylistId
+                                        ? (trackId) => addSongToPlaylist(
+                                            {
+                                                playlist_id: selectedPlaylistId,
+                                                track_id: trackId
+                                            }
+                                        )
+                                        : undefined}
                                 />
                             </tbody>
                         </table>
@@ -220,7 +231,6 @@ const Play = () => {
                     playlistTracks={playlistTracks}
                     onPlayTrack={handlePlayTrack}
                     delete={handleDeletePlaylistTrack}
-                    add={addSongToPlaylist}
                 />
                 {
                     track === null ?
