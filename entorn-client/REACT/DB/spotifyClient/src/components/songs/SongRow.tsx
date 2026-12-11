@@ -25,7 +25,7 @@ const SongRow = (props: SongRowProps) => {
             {props.onPlay && <td><button onClick={props.onPlay}>Play</button></td>}
             {props.edit && <td><button onClick={editar}>Edit</button></td>}
             {props.delete && <td><button onClick={() => props.delete?.(props.id)}>Eliminar</button></td>}
-            {props.add && <td><button onClick={() => props.add}>Add</button></td>}
+            {props.add && <td><button onClick={() => props.add?.(props.id)}>Add</button></td>}
         </tr>
     )
 }
