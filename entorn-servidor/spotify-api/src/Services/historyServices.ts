@@ -6,12 +6,17 @@ import { selectSuccessService } from "../interfaces/error/selectSuccesService";
 import { errorService } from "../interfaces/error/errorService";
 import { History } from "../interfaces/History/history";
 import { HistoryBD } from "../interfaces/History/historyBD";
+import { HistoryAdminView } from "../interfaces/History/historyAdminView";
 import { isValidHistory } from "../validators/historyValidator";
 
-export async function getAllHistories(): Promise<HistoryBD[]> {
+export async function getAllHistories(): Promise<HistoryAdminView[]> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const result: IResult<HistoryBD> = await request.query(`SELECT * FROM History`);
+    const result: IResult<HistoryAdminView> = await request.query(
+        `SELECT title, artist, duration, [user], playedTime
+            FROM dbo.vw_FullSongsHistory
+            ORDER BY playedTime DESC;`
+    );
     return result.recordset;
 }
 
