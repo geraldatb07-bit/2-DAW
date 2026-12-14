@@ -162,7 +162,7 @@ const Play = () => {
                 title: song.title,
                 artist: song.artist,
                 duration: song.duration,
-                playedTime: new Date().toLocaleString('ca-ES')
+                playedTime: new Date().toISOString()
             },
             ...prev
         ]);
