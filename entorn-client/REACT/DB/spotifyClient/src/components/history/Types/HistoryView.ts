@@ -3,5 +3,5 @@ export interface HistoryView {
     artist: string;
     duration: number;
     playedTime: string;
-    user: string;
+    user?: string;
 }

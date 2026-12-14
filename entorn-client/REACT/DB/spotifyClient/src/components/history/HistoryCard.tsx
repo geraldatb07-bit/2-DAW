@@ -14,7 +14,7 @@ const HistoryCard = (props: HistoryCardProps) => {
                         <th>Artista</th>
                         <th>Durada</th>
                         <th>Data</th>
-                        <th>Usuari</th>
+                        {props.showUser && <th>Correu de l'usuari</th>}
                     </tr>
                 </thead>
                 <tbody>
@@ -23,8 +23,8 @@ const HistoryCard = (props: HistoryCardProps) => {
                             <td>{song.title}</td>
                             <td>{song.artist}</td>
                             <td>{formatDuration(song.duration)}</td>
-                            <td>{song.playedTime}</td>
-                            <td>{song.user}</td>
+                            <td>{new Date(song.playedTime).toLocaleString("ca-ES")}</td>
+                            {props.showUser && <td>{song.user ?? "No disponible"}</td>}
                         </tr>
                     ))}
                 </tbody>

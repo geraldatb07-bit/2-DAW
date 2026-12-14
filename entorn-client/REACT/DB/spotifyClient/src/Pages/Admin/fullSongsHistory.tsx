@@ -26,7 +26,7 @@ const FullSongsHistory = () => {
 
     return (
         <>
-            <HistoryCard history={history} />
+            <HistoryCard history={history} showUser />
         </>
     )
 }
