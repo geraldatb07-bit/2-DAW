@@ -8,6 +8,15 @@ const HistoryCard = (props: HistoryCardProps) => {
         <section className="history-component">
         <h2>Historial de cançons</h2>
         <table>
+            <thead>
+                <tr>
+                    <th>Cançó</th>
+                    <th>Artista</th>
+                    <th>Durada</th>
+                    <th>Data</th>
+                    <th>Usuari</th>
+                </tr>
+            </thead>
             <tbody>
                 {props.history.map((song, index) => (
                     <tr key={index}>
