@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { HistoryCreate } from "../../APIManagement/History/Interfaces/HistoryCreate";
 import type { GETTrack } from "../../APIManagement/Tracks/Interfaces/Track";
 import PlayingCard from "../../components/playing/PlayingCard";
@@ -19,6 +19,7 @@ import { carregarDadesPlaylist } from "../../APIManagement/PlaylistTracks/Carreg
 import type { GETPlaylistTrack } from "../../APIManagement/PlaylistTracks/Interfaces/PlaylistTrack";
 import { deletePlaylistTrack } from "../../APIManagement/PlaylistTracks/DeletePlaylistTracks";
 import { PostPlaylistTrack } from "../../APIManagement/PlaylistTracks/CreatePlaylistTrack";
+import { playGeneratedTune, type GeneratedTuneController } from "../../components/playing/playGeneratedTune";
 
 
 
@@ -44,6 +45,25 @@ const Play = () => {
     const [track, setTrack] = useState<TrackView | null>(null);
 
     const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null);
+
+    const [volume, setVolume] = useState(50);
+
+    const generatedAudio = useRef<GeneratedTuneController | null>(null);
+
+    function startGeneratedAudio() {
+        generatedAudio.current?.stop();
+        generatedAudio.current = playGeneratedTune(volume / 100);
+    }
+
+    function handleVolumeChange(nextVolume: number) {
+        setVolume(nextVolume);
+        generatedAudio.current?.setVolume(nextVolume / 100);
+    }
+
+    function stopAudio() {
+        generatedAudio.current?.stop();
+        generatedAudio.current = null;
+    }
 
     async function carregarDadesTrack() {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/tracks`);
@@ -82,11 +102,17 @@ const Play = () => {
     useEffect(
         () => {
             carregarDadesTrack();
+            return () => generatedAudio.current?.stop();
         }, []
     )
 
 
     async function handleClickRandomSong() {
+        if (tracks.length === 0) {
+            return;
+        }
+
+        startGeneratedAudio();
         const randomIndex = Math.floor(Math.random() * tracks.length);
         const randomReproduccions = Math.floor(Math.random() * 5000);
         const totalLikes = await GetLike(tracks[randomIndex].id);
@@ -170,6 +196,7 @@ const Play = () => {
 
     function gestionarReproduccio() {
         if (track) {
+            startGeneratedAudio();
             incrementarReproduccions();
         }
 
@@ -189,6 +216,7 @@ const Play = () => {
     }
 
     async function handlePlayTrack(selectedTrack: GETTrack): Promise<void> {
+        startGeneratedAudio();
         const totalLikes = await GetLike(selectedTrack.id);
         setTrack({
             ...selectedTrack,
@@ -269,7 +297,12 @@ const Play = () => {
                             />
                             <PlayingCard
                                 trackInfo={track}
-                                onStop={() => setTrack(null)} />
+                                volume={volume}
+                                onVolumeChange={handleVolumeChange}
+                                onStop={() => {
+                                    stopAudio();
+                                    setTrack(null);
+                                }} />
                             <HistoryCard history={history} />
                         </aside>
                 }

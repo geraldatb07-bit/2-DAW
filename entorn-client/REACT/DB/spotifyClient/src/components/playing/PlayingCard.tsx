@@ -1,42 +1,22 @@
-import { useState } from "react";
-import type { PlayingView } from "./Types/PlayingView";
 import type { TrackView } from "../songs/Types/TrackView";
 
-const PlayingCard = (props: { trackInfo: TrackView, onStop: () => void }) => {
+interface PlayingCardProps {
+    trackInfo: TrackView;
+    volume: number;
+    onVolumeChange: (volume: number) => void;
+    onStop: () => void;
+}
 
-    const [playing, setPlaying] = useState<PlayingView>({"volum": 0})
-
-    function upSpeaker() {
-        setPlaying(prev => {
-            if (prev.volum < 100) {
-                return {
-                    ...prev,
-                    volum: prev.volum + 1
-                };
-            }
-            return prev;
-        });
-    }
-
-    function downSpeaker() {
-        setPlaying(prev => {
-            if (prev.volum > 0) {
-                return {
-                    ...prev,
-                    volum: prev.volum - 1
-                };
-            }
-            return prev;
-        });
-    }
+const PlayingCard = (props: PlayingCardProps) => {
 
     return (
         <section className="playing-component">
             <h2>Reproduint</h2>
-            <button onClick={downSpeaker}>-</button>
-            <p>Nivell: {playing.volum}</p>
-            <button onClick={upSpeaker}>+</button>
+            <button onClick={() => props.onVolumeChange(Math.max(0, props.volume - 1))}>-</button>
+            <p>Nivell: {props.volume}</p>
+            <button onClick={() => props.onVolumeChange(Math.min(100, props.volume + 1))}>+</button>
             <p>{props.trackInfo.title}</p>
+            <p className="generated-audio-note">Melodia sintètica aleatòria</p>
             <button onClick={props.onStop}>Stop</button>
         </section>
     )

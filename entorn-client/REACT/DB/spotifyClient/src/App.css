@@ -187,6 +187,12 @@ body {
     margin: 0;
 }
 
+.playing-component .generated-audio-note {
+    flex-basis: 100%;
+    color: #b3b3b3;
+    font-size: 0.8rem;
+}
+
 .history-component {
     width: 100%;
     margin-top: 1rem;
