@@ -5,6 +5,7 @@ import type { Playlist } from "../../../Model/Playlist";
 
 export interface PlaylistCardProps {
     onSelectPlaylist: (playlistId: string, playlistTitle: string) => void;
+    onDeletePlaylist: (playlistId: string) => void;
     selectedPlaylistTitle: string;
     playlistTracks: GETPlaylistTracks[];
     onPlayTrack: (track: GETTrack) => void;

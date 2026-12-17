@@ -58,6 +58,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
     async function deletePlaylist(id: string) {
         await DeletePlaylist(id);
         await carregarDadesPlaylist();
+        props.onDeletePlaylist(id);
     }
 
     useEffect(
@@ -96,7 +97,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                         title={props.selectedPlaylistTitle}
                         playlistTracks={props.playlistTracks}
                         onPlayTrack={props.onPlayTrack}
-                        delete = {props.delete}
+                        delete={props.delete}
                     />
                 </>
             }
