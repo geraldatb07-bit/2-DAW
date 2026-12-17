@@ -2,7 +2,7 @@ import { Link } from "react-router"
 
 const Menu = () => {
     return(
-        <nav>
+        <nav className="app-navigation">
             <Link to="/Play">Reprodcutor</Link>
             <Link to="/Admin">Admin</Link>
         </nav>

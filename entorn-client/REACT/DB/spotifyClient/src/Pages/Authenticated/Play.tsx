@@ -213,10 +213,10 @@ const Play = () => {
 
     return (
         <>
-            <main>
+            <main className="play-page">
                 {
                     tracks.length > 0 ?
-                        <table>
+                        <table className="track-catalogue">
                             <thead>
                                 <title>ListSong</title>
                             </thead>
@@ -250,12 +250,12 @@ const Play = () => {
                 />
                 {
                     track === null ?
-                        <>
+                        <aside className="now-playing">
                             <p>No s'esta reproduint cap Track</p>
                             <button onClick={handleClickRandomSong}>Random track</button>
-                        </> :
+                        </aside> :
 
-                        <aside>
+                        <aside className="now-playing">
                             <h1>Spotify Song</h1>
                             <SongCard trackInfo={track}
                                 play={() => gestionarReproduccio()}

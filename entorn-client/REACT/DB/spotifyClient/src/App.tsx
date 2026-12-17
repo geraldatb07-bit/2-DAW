@@ -9,17 +9,21 @@ import PlaylistManagement from './Pages/Admin/PlaylistManagement'
 import ArtistManagement from './Pages/Admin/ArtistManagement'
 import UserManagement from './Pages/Admin/UserManagement'
 import FullSongsHistory from './Pages/Admin/fullSongsHistory'
+import spotifyLogo from './assets/Spotify_Primary_Logo_RGB_White.png'
 
 
 function App() {
   return (
     <BrowserRouter>
-      <HeaderCard
-        headerInfo={{
-          nom: 'Gerard',
-          data: new Date().toLocaleString('ca-ES')
-        }}
-      />
+      <div className="app-topbar">
+        <img className="spotify-logo" src={spotifyLogo} alt="Spotify" />
+        <HeaderCard
+          headerInfo={{
+            nom: 'Gerard',
+            data: new Date().toLocaleString('ca-ES')
+          }}
+        />
+      </div>
       <Menu />
       <Routes>
         <Route path="/Play" element={<Play />} />
