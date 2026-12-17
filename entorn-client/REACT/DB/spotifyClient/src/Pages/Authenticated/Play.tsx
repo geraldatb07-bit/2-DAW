@@ -67,6 +67,12 @@ const Play = () => {
         }
     }
 
+    function handleUpdatePlaylist(playlistId: string, playlistTitle: string) {
+        if (selectedPlaylistId === playlistId) {
+            setSelectedPlaylistTitle(playlistTitle);
+        }
+    }
+
     useEffect(
         () => {
             carregarDadesTrack();
@@ -236,6 +242,7 @@ const Play = () => {
                 <PlaylistCard
                     onSelectPlaylist={handleSelectPlaylist}
                     onDeletePlaylist={handleDeletePlaylist}
+                    onUpdatePlaylist={handleUpdatePlaylist}
                     selectedPlaylistTitle={selectedPlaylistTitle}
                     playlistTracks={playlistTracks}
                     onPlayTrack={handlePlayTrack}

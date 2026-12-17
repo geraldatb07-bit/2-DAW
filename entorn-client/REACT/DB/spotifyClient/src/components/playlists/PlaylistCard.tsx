@@ -52,6 +52,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
         const id = newPlaylist.mode === "edit" ? newPlaylist.playlist.id : "";
         await PutPlaylist(id, p);
         await carregarDadesPlaylist();
+        props.onUpdatePlaylist(id, p.title);
         setNewPlaylist({ mode: "none" });
     }
 
