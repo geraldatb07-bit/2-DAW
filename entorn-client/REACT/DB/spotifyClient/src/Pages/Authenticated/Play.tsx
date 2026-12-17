@@ -52,6 +52,12 @@ const Play = () => {
     }
 
     async function handleSelectPlaylist(playlistId: string, playlistTitle: string) {
+        if (selectedPlaylistId === playlistId) {
+            setSelectedPlaylistId(null);
+            setSelectedPlaylistTitle('');
+            setPlaylistTracks([]);
+            return;
+        }
         setSelectedPlaylistId(playlistId);
         setSelectedPlaylistTitle(playlistTitle);
         const resposta = await carregarDadesPlaylist(playlistId);
