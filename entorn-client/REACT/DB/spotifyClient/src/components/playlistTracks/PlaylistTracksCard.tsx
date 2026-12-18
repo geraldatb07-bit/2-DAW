@@ -10,7 +10,7 @@ const PlaylistTracksCard = (props: PlaylistTracksCardProps) => {
         <section className="playlist-tracks-component">
             <h2>{props.title}</h2>
             {
-                props.playlistTracks.length === 0 ?
+                props.playlistTracks.length === 0?
                     <>
                         <p>No hi han tracks disponibles en aquesta playlist</p>
                     </>

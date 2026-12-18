@@ -80,6 +80,7 @@ const Play = () => {
         }
         setSelectedPlaylistId(playlistId);
         setSelectedPlaylistTitle(playlistTitle);
+        setPlaylistTracks([]);
         const resposta = await carregarDadesPlaylist(playlistId);
         const llista: GETPlaylistTracks[] = await resposta.json();
         setPlaylistTracks(llista);
@@ -266,6 +267,7 @@ const Play = () => {
                                             }
                                         )
                                         : undefined}
+                                    trackIdsInPlaylist={playlistTracks.map((playlistTrack) => playlistTrack.id)}
                                 />
                             </tbody>
                         </table>

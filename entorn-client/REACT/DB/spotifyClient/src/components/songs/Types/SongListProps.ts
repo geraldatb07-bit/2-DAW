@@ -7,4 +7,5 @@ export interface SongListProps {
     edit?: (t:Track) => void;
     delete?: (id:string) => void;
     add?: (trackId: string) => void;
+    trackIdsInPlaylist?: string[];
 }

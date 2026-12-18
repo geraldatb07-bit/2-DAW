@@ -19,7 +19,7 @@ function App() {
         <img className="spotify-logo" src={spotifyLogo} alt="Spotify" />
         <HeaderCard
           headerInfo={{
-            nom: 'Gerard',
+            nom: 'Gerald',
             data: new Date().toLocaleString('ca-ES')
           }}
         />
@@ -31,7 +31,7 @@ function App() {
           <Route path="SongManagement" element={<SongManagement />} />
           <Route path="PlaylistManagement" element={<PlaylistManagement />} />
           <Route path="ArtistManagement" element={<ArtistManagement />} />
-          <Route path="UserManagement" element={<UserManagement/>} />
+          <Route path="UserManagement" element={<UserManagement />} />
           <Route path="FullSongsHistory" element={<FullSongsHistory />} />
         </Route>
       </Routes>
