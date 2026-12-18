@@ -129,8 +129,8 @@ const Play = () => {
         setTrack(trackRandom);
     }
 
-    async function incrementarReproduccions() {
-        const totalLikes = await GetLike(tracks[0].id);
+    async function incrementarReproduccions(trackId: string) {
+        const totalLikes = await GetLike(trackId);
         const tr = (prev: TrackView | null): TrackView | null => {
             if (!prev) { return null }
             return {
@@ -146,7 +146,7 @@ const Play = () => {
 
         const newHistory: HistoryCreate = {
             user_id: GetIdUser(),
-            track_id: track?.id
+            track_id: trackId
         }
 
         const response: Response = await fetch(
@@ -198,7 +198,7 @@ const Play = () => {
     function gestionarReproduccio() {
         if (track) {
             startGeneratedAudio();
-            incrementarReproduccions();
+            incrementarReproduccions(track.id);
         }
 
         setTrack(track);
@@ -229,7 +229,7 @@ const Play = () => {
         });
 
         afegirAlHistorial(selectedTrack);
-        incrementarReproduccions();
+        incrementarReproduccions(selectedTrack.id);
     }
 
     async function handleDeletePlaylistTrack(playlistTrack: GETPlaylistTrack): Promise<void> {
