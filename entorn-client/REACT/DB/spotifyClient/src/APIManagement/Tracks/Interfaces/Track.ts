@@ -4,4 +4,5 @@ export interface GETTrack{
     artist:string;
     artist_id?: string;
     duration:number;
+    reproduccions?: number;
 }
