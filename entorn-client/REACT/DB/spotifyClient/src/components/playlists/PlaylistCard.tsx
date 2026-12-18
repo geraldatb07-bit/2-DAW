@@ -93,6 +93,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                     )
             }
             {
+                props.selectedPlaylistTitle !== "" ?
                 <>
                     <PlaylistTracksCard
                         title={props.selectedPlaylistTitle}
@@ -100,7 +101,7 @@ const PlaylistCard = (props: PlaylistCardProps) => {
                         onPlayTrack={props.onPlayTrack}
                         delete={props.delete}
                     />
-                </>
+                </>:null
             }
             {
                 newPlaylist.mode === "new" ?
