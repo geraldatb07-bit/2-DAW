@@ -9,49 +9,49 @@ import AddArtistForm from "../../components/artists/AddArtistForm";
 import type { Artist } from "../../Model/Artists";
 
 const ArtistManagement = () => {
-    
+
     const [artists, setArtists] = useState<GETArtist[]>([]);
     const [newArtist, setNewArtist] = useState<ArtistFormState>({ mode: "none" });
-    
+
 
     async function carregarArtists() {
-            const resposta: Response = await fetch(`${ENV.API_BASE_URL}/artists`);
-            const listArtist: GETArtist[] = await resposta.json() as GETArtist[];
-            setArtists(listArtist);
+        const resposta: Response = await fetch(`${ENV.API_BASE_URL}/artists`);
+        const listArtist: GETArtist[] = await resposta.json() as GETArtist[];
+        setArtists(listArtist);
     }
 
     useEffect(
-            () => {
-                carregarArtists();
-            }, []
+        () => {
+            carregarArtists();
+        }, []
     )
 
-     function addArtist() {
+    function addArtist() {
         setNewArtist({ mode: "new" });
     }
 
-    async function save(a: ArtistCreate){
-            await PostArtist(a);
-            await carregarArtists()
-            setNewArtist({ mode: "none" });
+    async function save(a: ArtistCreate) {
+        await PostArtist(a);
+        await carregarArtists()
+        setNewArtist({ mode: "none" });
     }
-    
+
     async function update(a: ArtistCreate) {
-            const id = newArtist.mode === "edit" ? newArtist.artist.id: "";
-            await PutArtist(id, a);
-            await carregarArtists()
-            setNewArtist({ mode: "none" });
+        const id = newArtist.mode === "edit" ? newArtist.artist.id : "";
+        await PutArtist(id, a);
+        await carregarArtists()
+        setNewArtist({ mode: "none" });
     }
 
     function editarArtist(artist: Artist) {
-    setNewArtist({
-        mode: "edit",
-        artist
-    });
-}
+        setNewArtist({
+            mode: "edit",
+            artist
+        });
+    }
 
-        
-    return(
+
+    return (
         <>
             <main>
                 <h1>Llistat d'artistes</h1>
@@ -63,15 +63,13 @@ const ArtistManagement = () => {
                                 <title>ListArtist</title>
                             </thead>
                             <tbody>
-                                <ul>
-                                    {artists.map((a) => (
-                                        <li key={a.id}>
-                                            {a.name}
-                                            {a.pseudonym}
-                                            <button onClick={() => editarArtist(a)}>Editar</button>
-                                        </li>
-                                    ))}
-                                </ul>
+                                {artists.map((a) => (
+                                    <tr key={a.id}>
+                                        <td>Nom: {a.name}</td>
+                                        <td>Pseudonym: {a.pseudonym}</td>
+                                        <td><button onClick={() => editarArtist(a)}>Editar</button></td>
+                                    </tr>
+                                ))}
                             </tbody>
                         </table>
                         : <p>
@@ -83,8 +81,8 @@ const ArtistManagement = () => {
                 newArtist.mode === "new" ?
                     <AddArtistForm submit={(a) => save(a)} />
                     : newArtist.mode === "edit" ?
-                        <AddArtistForm submit={(a) => update(a)} artist={newArtist.artist}/> 
-                    : <button onClick={addArtist}>Afegir</button>
+                        <AddArtistForm submit={(a) => update(a)} artist={newArtist.artist} />
+                        : <button onClick={addArtist}>Afegir</button>
             }
         </>
     )
